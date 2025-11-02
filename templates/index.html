@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Vibe Coordinator - AI 코디 추천</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>✨ My Vibe Coordinator</h1>
+                <p class="subtitle">AI가 추천하는 나만의 스타일</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Form -->
+            <section class="input-section" id="inputSection">
+                <div class="form-container">
+                    <h2>코디 정보 입력</h2>
+                    <form id="outfitForm">
+                        <div class="form-group">
+                            <label for="location">📍 위치</label>
+                            <input type="text" id="location" name="location" value="Seoul, KR" 
+                                   placeholder="도시 이름 입력" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event">🎯 행사 유형</label>
+                            <select id="event" name="event" required>
+                                <option value="hangout">일상 / 친구 모임</option>
+                                <option value="date">데이트</option>
+                                <option value="work">업무 / 출근</option>
+                                <option value="travel">여행</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="style">💎 개인 스타일</label>
+                            <select id="style" name="style" required>
+                                <option value="casual">캐주얼</option>
+                                <option value="minimal">미니멀</option>
+                                <option value="street">스트릿</option>
+                                <option value="formal">포멀</option>
+                                <option value="romantic">로맨틱</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateTime">📅 날짜 & 시간</label>
+                            <input type="datetime-local" id="dateTime" name="dateTime" required>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            <span class="btn-text">코디 추천 받기</span>
+                            <span class="btn-loading" style="display: none;">추천 중...</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Weather Info -->
+            <section class="weather-section" id="weatherSection" style="display: none;">
+                <div class="weather-card">
+                    <div class="weather-icon">🌤️</div>
+                    <div class="weather-info">
+                        <h3 id="weatherCity">서울</h3>
+                        <p id="weatherDesc">맑음</p>
+                        <div class="weather-details">
+                            <span>🌡️ <strong id="weatherTemp">18°C</strong></span>
+                            <span>👤 체감: <strong id="weatherFeels">17°C</strong></span>
+                            <span id="weatherRain">☔ 강수확률: <strong>20%</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <h2>추천 코디 (3가지)</h2>
+                <div class="outfits-grid" id="outfitsGrid">
+                    <!-- Outfits will be inserted here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 My Vibe Coordinator. Powered by AI & Weather API</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitly Local - 나만의 데일리 코디 추천</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>🧾 Fitly Local</h1>
+            <p class="subtitle">LocalStorage 기반 데일리 코디 추천</p>
+        </div>
+    </header>
+
+    <!-- Main Section -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="recommend" onclick="switchTab('recommend')">
+                    💡 코디 추천
+                </button>
+                <button class="tab-btn" data-tab="history" onclick="switchTab('history')">
+                    📝 코디 기록
+                </button>
+            </div>
+
+            <!-- Recommendation Tab -->
+            <div class="tab-content active" id="recommendTab">
+                <!-- Input Card -->
+                <section class="input-card">
+                    <h2>코디 정보 입력</h2>
+                    
+                    <!-- Restore Notification -->
+                    <div class="restore-notification" id="restoreNotification" style="display: none;">
+                        <span>✨ 저장된 데이터가 발견되었습니다!</span>
+                        <button onclick="loadSavedData()" class="btn-restore">복원</button>
+                        <button onclick="dismissNotification()" class="btn-dismiss">무시</button>
+                    </div>
+
+                    <form id="outfitForm">
+                        <div class="form-group">
+                            <label for="datetime">📅 날짜 & 시간</label>
+                            <input type="datetime-local" id="datetime" name="datetime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">📍 위치</label>
+                            <input type="text" id="location" name="location" placeholder="예: 서울 성수" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event">🎯 행사 유형</label>
+                            <select id="event" name="event" required>
+                                <option value="date">데이트</option>
+                                <option value="hangout">친구 모임</option>
+                                <option value="work">업무/출근</option>
+                                <option value="travel">여행</option>
+                                <option value="formal">정장/행사</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="style">💎 개인 스타일</label>
+                            <select id="style" name="style" required>
+                                <option value="minimal">미니멀</option>
+                                <option value="casual">캐주얼</option>
+                                <option value="street">스트릿</option>
+                                <option value="formal">포멀</option>
+                                <option value="romantic">로맨틱</option>
+                            </select>
+                        </div>
+
+                        <div class="button-group">
+                            <button type="submit" class="btn-primary" id="submitBtn">
+                                코디 추천 받기
+                            </button>
+                            <button type="button" class="btn-secondary" onclick="resetData()">
+                                초기화
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- Result Section -->
+                <section class="results-section" id="resultsSection" style="display: none;">
+                    <h2>추천 코디 3가지</h2>
+                    <div class="outfits-grid" id="outfitsGrid">
+                        <!-- Outfit cards will be inserted here by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- History Tab -->
+            <div class="tab-content" id="historyTab">
+                <section class="history-section">
+                    <div class="history-header">
+                        <h2>📝 내가 추천받은 코디 기록</h2>
+                        <button class="btn-secondary" onclick="clearHistory()">
+                            전체 삭제
+                        </button>
+                    </div>
+
+                    <div class="history-filters">
+                        <input type="date" id="filterDate" class="filter-input" onchange="filterHistory()">
+                        <select id="filterEvent" class="filter-input" onchange="filterHistory()">
+                            <option value="">모든 행사</option>
+                            <option value="date">데이트</option>
+                            <option value="hangout">친구 모임</option>
+                            <option value="work">업무/출근</option>
+                            <option value="travel">여행</option>
+                            <option value="formal">정장/행사</option>
+                        </select>
+                        <button class="btn-secondary" onclick="resetFilters()">
+                            필터 초기화
+                        </button>
+                    </div>
+
+                    <div id="historyList" class="history-list">
+                        <!-- History entries will be inserted here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Theme Toggle -->
+            <div class="theme-toggle" onclick="toggleTheme()">
+                <span id="themeIcon">☀️</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="storage-status">
+                    <span id="storageStatus" class="status-indicator">●</span>
+                    <span>LocalStorage 활성화</span>
+                </div>
+                <p>&copy; 2025 Fitly Local. Backend-free 코디 추천</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
